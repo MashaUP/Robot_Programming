@@ -61,6 +61,40 @@ struct VecF{
             values[i] = other.values[i];
         return *this;
     }
+
+    float& operator[](int index){
+        assert(index >= 0 && index < size && "Crash2");
+        return values[index];
+    }
+
+    VecF& operator+=(const VecF& other){
+        assert(size == other.size && "Crash3");
+        for (int i = 0; i < size; i++)
+            values[i] += other.values[i];
+        return *this;
+    }
+
+    VecF& operator-=(const VecF& other){
+        assert(size == other.size && "Crash4");
+        for(int i=0; i<size; i++)
+            values[i] -= other.values[i];
+        return *this;
+    }
+
+    VecF& operator*=(float scalar){
+        for(int i= 0; i<size; i++)
+            values[i] *= scalar;
+        return *this;
+    }
+
+    float dotProduct(const VecF& other) const {
+        assert(size == other.size && "Crash5");
+        float total = 0.0f;
+        for(int i = 0; i< size; i++)
+            total += values[i] * other.values[i];
+        return total;
+    }
+
 };
 
 int main(int argc, char** argv){
@@ -68,5 +102,28 @@ int main(int argc, char** argv){
     for(int i=0; i<boh1.size; ++i)
         boh1.at(i) = sin(M_PI/180*i);
     boh1.PrintMeBadly(cout);
+    cout << "------------------------------------------------" << endl;
+    VecF boh2(360);
+    for(int i= 0; i<boh2.size; i++){
+        boh2[i] = i;
+    }
+    boh1 += boh2;
+    boh1.PrintMeBadly(cout);
+    cout << "------------------------------------------------" << endl;
+
+    boh1 -= boh2;
+    boh1.PrintMeBadly(cout);
+    cout << "------------------------------------------------" << endl;
+
+    boh1 *= 3;
+    boh1.PrintMeBadly(cout);
+    cout << "------------------------------------------------" << endl;
+
+    float product = boh1.dotProduct(boh2);
+    cout << "Dot product: " << product << endl;
+
     return 0;
 }
+
+
+
