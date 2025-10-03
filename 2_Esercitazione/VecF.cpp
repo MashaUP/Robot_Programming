@@ -2,101 +2,98 @@
 #include <iostream>
 #include <cmath>
 #include <ostream>
+#include "VecF.h"
+
 using namespace std;
 
-struct VecF{
-    int size;
-    float* values;
 
-    VecF(){
+VecF::VecF(){
         size = 0;
         values = 0;
     }
 
-    VecF(int size){
-        this->size = size;
-        if(size > 0)
-            values = new float[size];
-        else
-            values = 0;
-    }
+VecF::VecF(int size){
+    this->size = size;
+    if(size > 0)
+        values = new float[size];
+    else
+        values = 0;
+}
 
-    VecF(const VecF& other){
-        size = other.size;
-        if(size > 0){
-            values = new float[size];
-            for(int i=0; i<size; i++)
-                values[i] = other.values[i];
-        } else {
-            values = 0;
-        }      
-    }
-
-    ~VecF(){
-        if(size)
-            delete[] values;
-    }
-
-    float& at(int pos){
-        assert(pos >= 0 && pos < size && "Crash1");
-        return values[pos];
-    }
-
-    void PrintMeBadly(ostream& os){
-        os << "this: " << this << " ";
-        os << "size: " << size << " ";
-        os << "values: [ ";
+VecF::VecF(const VecF& other){
+    size = other.size;
+    if(size > 0){
+        values = new float[size];
         for(int i=0; i<size; i++)
-            os << values[i] << " ";
-        os << "]"<< endl;
-    }
-
-    VecF& operator=(const VecF& other){
-        if(size && other.size != size)
-            delete[] values;
-        size = other.size;
-        if(size)
-            values = new float[size];
-        for (int i = 0; i< size; i++)
             values[i] = other.values[i];
-        return *this;
-    }
+    } else {
+        values = 0;
+    }      
+}
 
-    float& operator[](int index){
-        assert(index >= 0 && index < size && "Crash2");
-        return values[index];
-    }
+VecF::~VecF(){
+    if(size)
+        delete[] values;
+}
 
-    VecF& operator+=(const VecF& other){
-        assert(size == other.size && "Crash3");
-        for (int i = 0; i < size; i++)
-            values[i] += other.values[i];
-        return *this;
-    }
+float& VecF::at(int pos){
+    assert(pos >= 0 && pos < size && "Crash1");
+    return values[pos];
+}
 
-    VecF& operator-=(const VecF& other){
-        assert(size == other.size && "Crash4");
-        for(int i=0; i<size; i++)
-            values[i] -= other.values[i];
-        return *this;
-    }
+void VecF::PrintMeBadly(ostream& os){
+    os << "this: " << this << " ";
+    os << "size: " << size << " ";
+    os << "values: [ ";
+    for(int i=0; i<size; i++)
+        os << values[i] << " ";
+    os << "]"<< endl;
+}
 
-    VecF& operator*=(float scalar){
-        for(int i= 0; i<size; i++)
-            values[i] *= scalar;
-        return *this;
-    }
+VecF& VecF::operator=(const VecF& other){
+    if(size && other.size != size)
+        delete[] values;
+    size = other.size;
+    if(size)
+        values = new float[size];
+    for (int i = 0; i< size; i++)
+        values[i] = other.values[i];
+    return *this;
+}
 
-    float dotProduct(const VecF& other) const {
-        assert(size == other.size && "Crash5");
-        float total = 0.0f;
-        for(int i = 0; i< size; i++)
-            total += values[i] * other.values[i];
-        return total;
-    }
+float& VecF::operator[](int index){
+    assert(index >= 0 && index < size && "Crash2");
+    return values[index];
+}
 
-};
+VecF& VecF::operator+=(const VecF& other){
+    assert(size == other.size && "Crash3");
+    for (int i = 0; i < size; i++)
+        values[i] += other.values[i];
+    return *this;
+}
 
+VecF& VecF::operator-=(const VecF& other){
+    assert(size == other.size && "Crash4");
+    for(int i=0; i<size; i++)
+        values[i] -= other.values[i];
+    return *this;
+}
+
+VecF& VecF::operator*=(float scalar){
+    for(int i= 0; i<size; i++)
+        values[i] *= scalar;
+    return *this;
+}
+
+float VecF::dotProduct(const VecF& other) const {
+    assert(size == other.size && "Crash5");
+    float total = 0.0f;
+    for(int i = 0; i< size; i++)
+        total += values[i] * other.values[i];
+    return total;
+}
+/*
 int main(int argc, char** argv){
     VecF boh1(360);
     for(int i=0; i<boh1.size; ++i)
@@ -125,5 +122,4 @@ int main(int argc, char** argv){
     return 0;
 }
 
-
-
+*/
