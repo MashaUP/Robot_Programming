@@ -51,11 +51,15 @@ void VecF::PrintMeBadly(ostream& os){
 }
 
 VecF& VecF::operator=(const VecF& other){
-    if(size && other.size != size)
+    // v = v: niente da copiare (e niente da liberare)
+    if(this == &other)
+        return *this;
+    // Si riusa la memoria solo se la misura non cambia: prima andava persa
+    if(size != other.size){
         delete[] values;
-    size = other.size;
-    if(size)
-        values = new float[size];
+        size = other.size;
+        values = size ? new float[size] : nullptr;
+    }
     for (int i = 0; i< size; i++)
         values[i] = other.values[i];
     return *this;

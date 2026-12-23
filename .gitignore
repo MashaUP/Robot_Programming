@@ -1,0 +1,11 @@
+# Compiled files
+*.o
+*.a
+*.so
+build/
+2_Esercitazione/matrix
+2_Esercitazione/Matrix
+2_Esercitazione/VecF
+
+.DS_Store
+.vscode/
